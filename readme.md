@@ -1,7 +1,7 @@
-# Financial Customer Retention Analytics
+# Customer Value & Lifecycle Modeling (CLV, Segmentation & A/B Testing)
 
 ## Contents
-- [Financial Customer Retention Analytics](#financial-customer-retention-analytics)
+- [Customer Value \& Lifecycle Modeling (CLV, Segmentation \& A/B Testing)](#customer-value--lifecycle-modeling-clv-segmentation--ab-testing)
   - [Contents](#contents)
   - [Objective](#objective)
   - [Business Problem](#business-problem)
@@ -15,65 +15,134 @@
   - [Limitations](#limitations)
   - [Next Steps](#next-steps)
   - [Insights](#insights)
+  - [Evaluation Strategy](#evaluation-strategy)
+
+---
 
 ## Objective
-Identify high-risk customers likely to churn and estimate Customer Lifetime Value (CLV) to prioritize retention strategies.
+Develop a customer intelligence system to segment users, predict Customer Lifetime Value (CLV), and evaluate retention strategies using machine learning and experimentation frameworks.
+
+---
 
 ## Business Problem
-Customer churn reduces revenue and increases acquisition costs. Predictive models allow targeted retention campaigns and maximize CLV.  
+Organizations struggle to understand which customers drive long-term value and how to allocate marketing resources effectively.
 
 **Key questions addressed:**
-- Which customers are most likely to churn?  
-- How can CLV estimates be used to prioritize retention campaigns?  
-- Which interventions will have the highest impact on retention?
+- Which customers are high-value vs at-risk?
+- How can CLV be accurately predicted from behavioral data?
+- How should marketing strategies differ across customer segments?
+- Do retention campaigns generate measurable uplift?
+
+---
 
 ## Dataset
-- Telco Customer Churn or Online Retail Datasets  
-- Source: [Kaggle/UCI Machine Learning Repository](https://www.kaggle.com)  
-- Features: customer demographics, transactions, usage patterns  
+- UCI Online Retail transactional dataset from a UK-based online retail company
+
+- Source:
+  https://archive.ics.uci.edu/dataset/352/online+retail
+
+- Time Period:
+  2010–2011 transaction data
+
+- Contains:
+  - Invoice-level purchase history
+  - Customer-level transactions
+  - Product quantities and unit prices
+  - Timestamped purchase behavior
+
+- Enables:
+  - RFM feature engineering (Recency, Frequency, Monetary)
+  - Customer segmentation (K-Means clustering)
+  - CLV prediction modeling
+
+---
 
 ## Methodology
-- SQL for data aggregation  
-- Python for feature engineering (churn flag, CLV, transaction ratios)  
-- Gradient Boosting classification model  
-- Evaluation: ROC-AUC, accuracy, cross-validation  
-- Retention simulation via scenario testing  
+
+- **Data Engineering:**  
+  Aggregated and cleaned customer data using SQL and Python; handled missing values, duplicates, and inconsistencies  
+  Performed exploratory data analysis (EDA) to identify skewed revenue distribution and customer purchasing concentration
+
+- **Feature Engineering:**  
+  Built RFM features (Recency, Frequency, Monetary), average order value, and engagement metrics  
+
+- **Customer Segmentation:**  
+  Applied K-Means clustering to group customers into High-Value, At-Risk, and Low-Value segments  
+  Used PCA for dimensionality reduction and visualization  
+
+- **Predictive Modeling (CLV):**  
+  XGBoost Regressor to predict 12-month Customer Lifetime Value  
+  Captured non-linear relationships in customer behavior  
+  Defined CLV proxy using historical monetary value aggregated at customer level and modeled future value using supervised learning
+
+- **Evaluation Metrics:**  
+  RMSE and MAE for regression performance  
+
+- **Experimentation Framework:**  
+  Designed A/B testing simulations to evaluate retention strategies across customer segments  
+
+- **Decision Support Tool:**  
+  Built interactive Streamlit dashboards for segmentation insights and scenario analysis  
+
+---
 
 ## Pipeline / Architecture
-SQL → Python Feature Engineering → Gradient Boosting Model (Azure ML) → Churn Predictions → Power BI / Tableau Dashboard
+SQL → Python Data Cleaning → Feature Engineering (RFM) → K-Means Segmentation → PCA Visualization → XGBoost CLV Model → A/B Testing Simulation → Streamlit Dashboard
+
+---
 
 ## Tech Stack
-Python, SQL, Gradient Boosting, Azure ML, Power BI, Tableau, Git/GitHub  
+Python (Pandas, Scikit-learn, XGBoost), SQL, PCA, K-Means, Streamlit, Git/GitHub  
+
+---
 
 ## Deliverables
-- Preprocessed datasets  
-- Churn prediction model  
-- CLV estimation  
-- Interactive dashboards for scenario testing  
+- Customer segmentation model  
+- CLV prediction model (XGBoost)  
+- A/B testing simulation framework  
+- Interactive Streamlit dashboard for customer insights  
+
+---
 
 ## Current Status
-Phase 1 – Data Collection & Feature Engineering (In Progress)  
+Phase 2 – Feature Engineering & Segmentation (In Progress)
+
+---
 
 ## Folder Structure
 /data  
 /notebooks  
 /scripts  
 /models  
-/dashboard  
+/app  
 /diagrams  
 README.md  
 
+---
+
 ## Limitations
-- Historical data may not reflect future customer behavior  
-- Churn probability is an estimate; interventions should combine analytics with business context  
-- Dataset may have class imbalance or missing behavioral variables  
+- CLV target is partially estimated (proxy-based in early stages)  
+- Simulated or limited behavioral data may impact generalization  
+- Real-world constraints (budget, campaign execution) not fully modeled  
+
+---
 
 ## Next Steps
-- Model development & validation  
-- Dashboard integration for scenario analysis  
-- Automate retraining pipeline in Azure ML  
+- Improve CLV model accuracy with additional features  
+- Tune clustering performance and validate segment stability  
+- Integrate real A/B testing datasets  
+- Enhance Streamlit dashboard with scenario simulation  
+
+---
 
 ## Insights
-- Key drivers of churn (based on feature importance)  
-- High-risk segments identified for targeted interventions  
-- CLV estimates allow prioritization of retention spend
+- CLV distribution is highly right-skewed, confirming the presence of a small high-value customer segment driving majority revenue
+- Clear separation between high-value and at-risk customers using RFM features  
+- Behavioral features strongly influence long-term value prediction  
+- Targeted retention strategies outperform generic campaigns in simulations  
+
+## Evaluation Strategy
+
+- CLV model will be evaluated using RMSE and MAE upon completion of model training
+- Segmentation quality will be assessed using cluster interpretability and PCA separation
+- Final validation will include stability checks across customer segments and business interpretability
